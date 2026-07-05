@@ -23,9 +23,15 @@
 
 
 #------------------------------------------------------------------------------
+# Fetch the runtime list from the L4YAML fork of yaml-runtimes (branch l4yaml),
+# which adds the `l4yaml` processor, instead of upstream yaml/yaml-runtimes
+# master. Override on the command line to point elsewhere, e.g.
+#   make build LIST_YAML_URL=https://raw.githubusercontent.com/yaml/yaml-runtimes/master/list.yaml
+LIST_YAML_URL ?= https://raw.githubusercontent.com/NicolasRouquette/yaml-runtimes/l4yaml/list.yaml
+
 build: data matrix
-	wget -O list.yaml https://raw.githubusercontent.com/yaml/yaml-runtimes/master/list.yaml
-	rm -r matrix/expected/
+	wget -O list.yaml $(LIST_YAML_URL)
+	rm -rf matrix/expected/
 	./bin/expected
 	./bin/run-framework-tests --all
 	./bin/compare-framework-tests --all
